@@ -1,0 +1,5 @@
+{
+  "default": { "mode": "center_out", "bias": 0.85 },
+  "transitions": {
+  }
+}

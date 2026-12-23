@@ -12,10 +12,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * Todo caminho de render do DMZ que escolhe textura de armadura passa por {@code ArmorTextureResolver.resolve},
- * que recebe o item (e portanto a durabilidade). Se existe um conjunto de estagios para a roupa, trocamos o
- * resultado pela textura do estagio atual (ou pela mistura pixel a pixel entre dois estagios).
+ * que recebe o item (e portanto a durabilidade). Se existe um conjunto de fases para a roupa, trocamos o
+ * resultado pela textura da fase atual (ou pela mistura pixel a pixel entre duas fases).
+ *
+ * <p>{@code priority = 500}: roda ANTES do mixin do DMZ-Better-Visual-Forms (padrao 1000), que entao recebe a roupa
+ * danificada e a converte para a forma atual.</p>
  */
-@Mixin(value = ArmorTextureResolver.class, remap = false)
+@Mixin(value = ArmorTextureResolver.class, remap = false, priority = 500)
 public abstract class ArmorTextureResolverMixin {
 
     @Inject(method = "resolve", at = @At("RETURN"), cancellable = true)
